@@ -1,0 +1,30 @@
+item_id,annotator_1_jiaxuan,annotator_2_jiayang,final_label,arbitrator,policy_basis,rationale
+3,R,L,L,Third-party arbitrator,UIUC F&S / iSEE exclusion + 3-class mapping,"Dutch Farms foam egg carton (Styrofoam); excluded from UIUC recycling and compost streams, mapped to Landfill."
+6,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule + 3-class mapping,"Nutella wide-mouth plastic jar with residual spread; non-bottle plastic with food residue, not accepted in UIUC F&S recycling."
+7,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule + 3-class mapping,Poppies Mini Cream Puffs rectangular plastic tub; non-bottle plastic container excluded from UIUC F&S recycling.
+9,R,L,L,Third-party arbitrator,UIUC F&S aluminum-only rule + 3-class mapping,"Del Monte sliced peaches ribbed steel/tinplate food can; UIUC F&S accepts aluminum cans only, mapped to Landfill."
+11,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule + 3-class mapping,OLLY square wide-mouth plastic vitamin jar; non-bottle plastic container excluded from UIUC F&S recycling.
+13,R,L,L,Third-party arbitrator,UIUC F&S flexible-plastic exclusion,4Sisters jasmine rice flexible zippered plastic pouch; plastic bags/pouches excluded from UIUC F&S recycling.
+16,R,L,L,Third-party arbitrator,Project 3-class composite-packaging convention,"Arm & Hammer composite toothpaste squeeze tube; multi-layer non-bottle plastic tube, mapped to Landfill."
+20,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule + 3-class mapping,e.l.f. cosmetic squeeze tube; non-bottle plastic tube excluded from UIUC F&S recycling.
+24,R,L,L,Third-party arbitrator,UIUC F&S aluminum-only rule + 3-class mapping,"FOCO 520mL coconut juice 3-piece steel/tinplate can with visible welded side seam and beading; not an aluminum can, mapped to Landfill."
+28,R,L,L,Third-party arbitrator,UIUC iSEE thermal-receipt exclusion + 3-class mapping,Fantuan Delivery thermal paper receipt with tape and sauce stain; thermal receipts excluded from recycling and compost.
+31,R,C,C,Third-party arbitrator,UIUC iSEE compostable-wood guideline,Untreated disposable wooden/bamboo chopsticks; accepted as organic material in commercial campus composting.
+32,R,C,C,Third-party arbitrator,UIUC iSEE food-soiled paper guideline,Unlined kraft paperboard takeout box with visible grease and food scraps; food-soiled pure paperboard accepted in Compost.
+36,R,L,L,Third-party arbitrator,UIUC F&S aluminum-only rule + 3-class mapping,"Taisun Mixed Congee 3-piece steel/tinplate food can; not an aluminum can, mapped to Landfill."
+37,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule,"Boba/milk tea plastic cup with lid, straw, and residual liquid; non-bottle plastic cup excluded from UIUC F&S recycling."
+42,R,L,L,Third-party arbitrator,UIUC F&S & iSEE Tetra Pak exclusion,Vita Lemon Tea 250mL Tetra Pak aseptic carton (paper-plastic-foil composite); excluded from both recycling and compost.
+46,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule,Raising Cane's disposable plastic beverage cup; non-bottle plastic cup excluded from UIUC F&S recycling.
+49,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule,McDonald's McCafe clear disposable plastic cup; non-bottle plastic cup excluded from UIUC F&S recycling.
+50,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule,Chobani Greek yogurt #5 PP plastic cup with foil lid and food residue; non-bottle plastic excluded from UIUC F&S recycling.
+62,R,L,L,Third-party arbitrator,UIUC F&S & iSEE wrapper exclusion,Ittouken Ramen heat-sealed plastic film utensil wrapper; plastic film/wrappers excluded from recycling and compost.
+64,R,L,L,Third-party arbitrator,Project 3-class unseparated-mixed-waste convention,"Paper takeout bag containing poly-lined coffee cups, plastic lids/straw, and stapled thermal receipt; unseparated mixed waste mapped to Landfill."
+67,C,L,L,Third-party arbitrator,UIUC iSEE plastic/Styrofoam exclusion + unseparated convention,Raw ground meat packaged on black Styrofoam tray with plastic wrap and absorbent pad; unseparated plastic/foam cannot enter Compost.
+69,C,L,L,Third-party arbitrator,UIUC iSEE facial-tissue exclusion,Crumpled white facial tissues (Kleenex); UIUC iSEE explicitly excludes facial tissues from campus composting.
+70,R,L,L,Third-party arbitrator,UIUC F&S & iSEE Tetra Pak exclusion,Want-Want yogurt drink Tetra Brik Aseptic carton; composite Tetra Pak excluded from recycling and compost.
+75,R,L,L,Third-party arbitrator,UIUC F&S aluminum-only rule + 3-class mapping,"Nin Jiom herbal candy metal tin box; tinplate steel box (not an aluminum can), mapped to Landfill."
+76,R,L,L,Third-party arbitrator,UIUC F&S bottle-only rule,Ice Breakers chewing gum #5 PP plastic cup container; non-bottle plastic excluded from UIUC F&S recycling.
+77,R,L,L,Third-party arbitrator,Project 3-class non-recyclable textile convention,"Single cotton textile sock; textiles are not accepted in standard campus recycling or compost bins, mapped to Landfill."
+78,R,L,L,Third-party arbitrator,Project 3-class mixed-material convention,Clear plastic gel pen with rubber grip and metal spring/tip; mixed-material stationery mapped to Landfill.
+79,L,R,L,Third-party arbitrator,Project 3-class special-waste convention,"AA alkaline battery; excluded from standard campus recycling bins (special drop-off outside 3-bin taxonomy), mapped to Landfill."
+80,L,R,L,Third-party arbitrator,UIUC F&S glass/e-waste exclusion + 3-class mapping,"Hamilton Beach glass/plastic/metal electric kettle; glass and small appliances are excluded from standard campus recycling, mapped to Landfill."

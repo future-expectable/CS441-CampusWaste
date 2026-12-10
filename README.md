@@ -2,129 +2,108 @@
 
 **UIUC CS 441: Applied Machine Learning — Final Project**
 
+- **GitHub Repository:** https://github.com/future-expectable/CS441-CampusWaste
+- **Source Training Data (Kaggle):** https://www.kaggle.com/datasets/mostafaabla/garbage-classification
+- **UIUC Test Data Card:** [`DATA_CARD.md`](https://github.com/future-expectable/CS441-CampusWaste/blob/main/DATA_CARD.md)
 - **Final Report (PDF):** [`report/CampusWaste_Final_Report.pdf`](report/CampusWaste_Final_Report.pdf)
 - **Demo Video (5–6 Min):** `[5-6 Min Demo Video Link]`
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview & Intended Application
 
-Open-source waste classification models routinely achieve >95% validation accuracy on curated web datasets (such as Kaggle's Garbage Classification benchmark), yet their real-world reliability on university campuses remains largely unverified.
+**CampusWaste** is a proof-of-concept mobile waste-sorting assistant designed for **UIUC students and campus staff** who are unsure which bin to use in dormitories, dining halls, or academic buildings. A user captures a single RGB smartphone photograph of a waste item, and the ML component predicts one of three UIUC disposal categories (`Recycle`, `Compost`, or `Landfill`) to reduce recycling and compost contamination ("wishcycling").
 
-**CampusWaste** investigates whether models trained on standard web datasets generalize to real-world waste streams at the **University of Illinois Urbana-Champaign (UIUC)**. To evaluate real-world deployment rigorously, we constructed a **240-image, 80-item real-world UIUC campus test set** labeled via **double-blind annotation** and **third-party arbitration** strictly aligned with official UIUC waste policies:
-- **UIUC Facilities & Services (F&S) Recycling Guidelines:** Accepts only clean, dry paper, cardboard, #1 & #2 plastic *bottles*, and aluminum cans. Explicitly rejects non-bottle plastics (cups, tubs, pouches), steel/tin cans, Tetra Paks, and glass.
-- **UIUC iSEE Compost Collection Program:** Accepts food scraps, food-soiled 100% pure paper products, and BPI-certified compostable ware. Explicitly rejects plastics, Styrofoam, wrappers, Tetra Paks, thermal receipts, and facial tissues (Kleenex).
-
-Our controlled experiments expose two fundamental deployment failure modes:
-1. **Domain Shift (Background Shortcut Learning):** Fine-tuned MobileNetV3-Small v1 achieves **0.9641** Macro F1 on the Kaggle validation split but collapses to **0.3983** on real UIUC campus photos—slightly *worse* than a 48-dim RGB color-histogram Logistic Regression baseline (**0.4023**).
-2. **Label / Policy Shift:** Adding strong data augmentation and freezing early layers (MobileNetV3-Small v2) successfully breaks background shortcuts—**more than doubling `Recycle` recall from 24.44% to 53.33%**—but exposes a deeper conflict: Kaggle labels all plastic cups, tin cans, and cartons as `Recycle`, whereas UIUC F&S classifies them as `Landfill`.
+Rather than evaluating models solely on in-domain web images, this project rigorously benchmarks cross-domain generalization on a self-collected, convenience-sampled **80-item / 240-image UIUC campus test set** labeled via **independent dual annotation** and third-party arbitration. Our findings are consistent with both **background dependence (Domain Shift)** and **source-to-target label-policy mismatch (Label/Policy Shift)**, while demonstrating that current experiments do not isolate their individual causal effects.
 
 ---
 
-## 2. Repository Structure
+## 2. Repository Structure & Transparency Artifacts
 
 ```text
 CampusWaste/
-├── README.md                              # Project documentation and reproduction guide
+├── README.md                              # Project overview, reproduction guide, and results
+├── DATA_CARD.md                           # Detailed dataset audit, policy rules, and 3-class conventions
 ├── requirements.txt                       # Python dependencies
-├── .gitignore                             # Excludes large raw data, archives, and checkpoints
+├── .gitignore                             # Ignores raw image archives and model weights
+├── annotations/
+│   ├── dual_annotations.csv               # Independent dual annotations for all 80 items (Jiaxuan & Jiayang)
+│   ├── contingency_table.csv              # 3x3 inter-annotator contingency table
+│   ├── compute_kappa.py                   # Reproduces exact agreement (63.75%) and Cohen's kappa (0.3979)
+│   └── arbitration_log.csv                # Full 29-item third-party arbitration log with policy basis
+├── data_splits/
+│   └── kaggle_train_val_split.csv         # Train/val split manifest for all 2,955 balanced Kaggle images
+├── predictions/
+│   ├── test_predictions.csv               # Per-image predictions (240 rows) for Baseline, v1, and v2
+│   └── bootstrap_results.json             # Paired cluster bootstrap summary (B=10,000, 80 item clusters)
 ├── scripts/
-│   ├── prepare_kaggle_dataset.py          # Maps Kaggle classes to UIUC 3-class taxonomy (excludes glass & battery)
-│   ├── balance_dataset.py                 # Random undersampling (seed=441) to 1:1:1 class balance (2,955 images)
-│   └── sort_and_package_testset.py        # Sorts 240 real campus photos by arbitrated labels into Colab-ready test.zip
+│   ├── prepare_kaggle_dataset.py          # Coarse-grained Kaggle-to-3-class mapping (excludes glass & battery)
+│   ├── balance_dataset.py                 # Random undersampling (seed=441) to 1:1:1 balance (2,955 images)
+│   ├── sort_and_package_testset.py        # Sorts 240 campus photos by arbitrated labels into Colab-ready test.zip
+│   └── bootstrap_analysis.py              # Paired cluster bootstrap (item-group level, B=10,000, seed=441)
 ├── notebooks/
-│   └── CampusWaste_Experiments.ipynb      # End-to-end training, evaluation, ablation study, and figure generation
+│   └── CampusWaste_Experiments.ipynb      # End-to-end training, evaluation, and visualization notebook
 ├── figures/
-│   ├── confusion_matrices.png             # Test-set confusion matrices: Baseline vs. MobileNetV3 v1
+│   ├── confusion_matrices.png             # Test confusion matrices: Baseline vs. MobileNetV3 v1
 │   ├── error_analysis.png                 # 6 representative real-world failure cases of MobileNetV3 v1
-│   └── cm_v2_aug.png                      # Test-set confusion matrix: MobileNetV3 v2 (Augmentation + Partial Freeze)
+│   └── cm_v2_aug.png                      # Test confusion matrix: MobileNetV3 v2 (combined config variant)
 └── report/
-    └── CampusWaste_Final_Report.pdf       # Final CS 441 academic/engineering project report
+    └── CampusWaste_Final_Report.pdf       # Final CS 441 report formatted to the official FA26 template
 ```
 
 ---
 
-## 3. Environment & Dependencies
+## 3. Environment & Reproduction Steps
 
-- **Python:** 3.10+
-- **Hardware:** Google Colab T4 GPU (recommended for MobileNetV3 training; ~1–2 minutes per run)
-
-Install dependencies locally:
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## 4. Dataset Description
-
-### 4.1 Training & Validation Set (Kaggle Web Images)
-- **Source:** Kaggle Garbage Classification dataset (12 raw classes).
-- **Label Mapping:** `cardboard`, `paper`, `metal`, `plastic` → `Recycle`; `biological` → `Compost`; `trash`, `clothes`, `shoes` → `Landfill`; `battery`, `brown-glass`, `green-glass`, `white-glass` → *excluded* under UIUC policy.
-- **Balancing:** Random undersampling (`seed=441`) yields a balanced **2,955-image** dataset (**985 images per class**), split 80% train / 20% validation.
-- **Known Dataset Biases:** >90% of Kaggle `Landfill` images depict clothes and shoes, while `Recycle` images predominantly feature clean, studio-style white backgrounds.
-
-### 4.2 Real-World UIUC Campus Test Set (Double-Blind Protocol)
-- **Collection:** 80 distinct campus waste items photographed from 3 angles/settings each (**240 images total**).
-- **Double-Blind Annotation:** Two annotators independently labeled all 80 items (`R`, `C`, or `L`), achieving **51/80 (63.75%)** initial agreement (**Cohen's Kappa = 0.3979**)—demonstrating that even human students struggle with local UIUC waste rules.
-- **Third-Party Arbitration:** The 29 disputed items were arbitrated strictly against UIUC F&S and iSEE guidelines (**27 → `L`**, **2 → `C`**, **0 → `R`**).
-- **Final Natural Distribution:**
-  - `Landfill`: 43 groups / **129 images** (53.75%)
-  - `Recycle`: 30 groups / **90 images** (37.50%)
-  - `Compost`: 7 groups / **21 images** (8.75%)
-
-Because the real-world test set is naturally imbalanced, **Macro F1** is used as the primary evaluation metric alongside Accuracy and per-class Precision/Recall/F1.
-
----
-
-## 5. Reproduction Steps
-
-1. **Prepare & Balance Kaggle Training Data:**
-   Place Kaggle's `archive.zip` in the repository root and run:
+1. **Prepare & Balance Kaggle Training Data:** Download `archive.zip` from [Kaggle](https://www.kaggle.com/datasets/mostafaabla/garbage-classification) and run:
    ```bash
    python scripts/prepare_kaggle_dataset.py
    python scripts/balance_dataset.py
    ```
-   Compress the resulting `train/` directory into `train.zip`.
-
-2. **Sort & Package UIUC Real-World Test Data:**
+2. **Verify Inter-Annotator Agreement:**
    ```bash
-   python scripts/sort_and_package_testset.py \
-       --zip <path_to_raw_campus_photos.zip> \
-       --xlsx <path_to_arbitrated_labels.xlsx> \
-       --out-dir ./test \
-       --out-zip ./test.zip
+   python annotations/compute_kappa.py
    ```
-   *(All zip entries are written using POSIX forward slashes `/` for seamless Google Colab extraction.)*
-
-3. **Run Training, Evaluation & Ablation Study:**
-   Upload `train.zip` and `test.zip` to Google Drive (`/content/drive/MyDrive/`) and execute [`notebooks/CampusWaste_Experiments.ipynb`](notebooks/CampusWaste_Experiments.ipynb) in Google Colab.
+3. **Train & Evaluate Models:** Run [`notebooks/CampusWaste_Experiments.ipynb`](notebooks/CampusWaste_Experiments.ipynb) in Google Colab (T4 GPU). All models train exclusively on Kaggle data (no campus test images are used in training) and are evaluated using final-epoch weights. MobileNetV3 v2 is an exploratory follow-up combined configuration variant designed after inspecting v1's test errors.
+4. **Run Paired Cluster Bootstrap (Item-Group Level, B=10,000):**
+   ```bash
+   python scripts/bootstrap_analysis.py
+   ```
 
 ---
 
-## 6. Experimental Results
+## 4. Core Experimental Results (240 Images / 80 Item Clusters)
 
-| Model | Val Macro F1 (Kaggle) | Test Macro F1 (UIUC) | Test Accuracy | Compost F1 (Rec) | Landfill F1 (Rec) | Recycle F1 (Rec) |
+| Model | Val Macro F1 (Kaggle) | Test Macro F1 (UIUC) [95% CI] | Test Accuracy | Compost F1 (Rec) | Landfill F1 (Rec) | Recycle F1 (Rec) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (RGB Hist + LR)** | 0.6915 | **0.4023** | **50.42%** | 0.3265 (38.10%) | 0.6384 (75.97%) | 0.2419 (16.67%) |
-| **MobileNetV3-Small v1 (No Aug)** | 0.9641 | 0.3983 | 49.17% | 0.2727 (28.57%) | 0.6143 (69.77%) | 0.3077 (24.44%) |
-| **MobileNetV3-Small v2 (Aug + Freeze)** | **0.9681** | 0.3896 | 44.58% | 0.2500 (19.05%) | 0.4661 (42.64%) | **0.4528 (53.33%)** |
+| **Majority-Class Baseline (All Landfill)** | — | 0.2331 `[0.1988, 0.2626]` | **53.75%** | 0.0000 (0.00%) | 0.6992 (100.00%) | 0.0000 (0.00%) |
+| **Baseline (RGB Hist + LR)** | 0.6915 | **0.4023** `[0.3162, 0.4731]` | 50.42% | 0.3265 (38.10%) | 0.6384 (75.97%) | 0.2419 (16.67%) |
+| **MobileNetV3-Small v1 (No Aug)** | 0.9641 | 0.3983 `[0.2959, 0.4920]` | 49.17% | 0.2727 (28.57%) | 0.6143 (69.77%) | 0.3077 (24.44%) |
+| **MobileNetV3-Small v2 (Combined Variant)** | **0.9681** | 0.3896 `[0.2802, 0.5002]` | 44.58% | 0.2500 (19.05%) | 0.4661 (42.64%) | **0.4528 (53.33%)** |
 
-### Key Takeaways
-- **v1 Failure (Domain Shift):** Misclassified **63/90 (70.0%)** true `Recycle` items as `Landfill` whenever clean bottles or cardboard appeared on dark wood desks, carpets, or sofas instead of white studio backgrounds.
-- **v2 Ablation (Policy/Label Shift):** Augmentation + freezing `features[:8]` broke background shortcuts and lifted `Recycle` recall from **24.44% → 53.33%**, but predicted **69/129** true `Landfill` items as `Recycle` because Kaggle's generic material labels conflict with UIUC's strict local exclusions.
-
----
-
-## 7. Team Contributions
-
-- **Member Cece Guo:** Dataset preprocessing pipeline, Baseline & MobileNetV3 (v1/v2) training and evaluation, qualitative error analysis, final report writing, and GitHub repository organization.
-- **Member Jiayang Liu & Member Jiaxuan Li:** Real-world campus waste photography (80 groups / 240 images), independent double-blind annotation, presentation slides, and 5–6 minute demo video recording.
+**Paired Cluster Bootstrap Differences (B=10,000, seed=441, 80 item clusters):**
+- `v1 − Baseline`: `-0.0040` (`95% CI: [-0.0988, +0.0835]`) — crosses 0 (not statistically significant)
+- `v2 − v1`: `-0.0086` (`95% CI: [-0.0897, +0.0750]`) — crosses 0 (not statistically significant)
+- `v2 − Baseline`: `-0.0127` (`95% CI: [-0.1208, +0.1004]`) — crosses 0 (not statistically significant)
+- All three learned models exceed the Majority-Class baseline with 95% CIs excluding 0 (`+0.1566` to `+0.1692`), underscoring why Macro F1 is essential over raw accuracy.
 
 ---
 
-## 8. References
+## 5. Team Contributions & Acknowledgments
 
-1. UIUC Facilities & Services (F&S) — Waste Management & Recycling Guidelines: https://fs.illinois.edu/waste-management-recycling/
-2. UIUC Institute for Sustainability, Energy, and Environment (iSEE) — Compost Collection Program: https://isee.illinois.edu/campus-sustainability/get-involved/compost-collection-program/
-3. Howard, A., Sandler, M., Chu, G., et al. (2019). *Searching for MobileNetV3*. IEEE/CVF International Conference on Computer Vision (ICCV).
+- **Cece Guo (`ceceguo2`):** Dataset preprocessing and balancing pipeline, Baseline & MobileNetV3 (v1/v2) training and evaluation, paired cluster bootstrap and error analysis, final report writing, and GitHub repository organization.
+- **Jiayang Liu (`jl299`) & Jiaxuan Li (`li271`):** Real-world campus waste photography (80 items / 240 images), independent dual annotation, presentation slides, and 5–6 minute demo video recording.
+- **Tools & AI Usage:** Built with PyTorch, torchvision, scikit-learn, and Google Colab; AI assistance was used for code refactoring, English editing, and document formatting, with all data, metrics, and analyses verified by the team.
+
+---
+
+## 6. References
+
+1. UIUC Facilities & Services (F&S) — Waste Management & Recycling: https://fs.illinois.edu/waste-management-recycling/
+2. UIUC iSEE — Compost Collection Program: https://isee.illinois.edu/campus-sustainability/get-involved/compost-collection-program/
+3. Howard et al. (2019). *Searching for MobileNetV3*. IEEE/CVF ICCV.
+4. Mohamed, M. (2020). *Garbage Classification (12 Classes)*. Kaggle: https://www.kaggle.com/datasets/mostafaabla/garbage-classification
