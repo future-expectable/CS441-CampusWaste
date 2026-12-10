@@ -118,8 +118,8 @@ Because the real-world test set is naturally imbalanced, **Macro F1** is used as
 
 ## 7. Team Contributions
 
-- **Member A:** Dataset preprocessing pipeline, Baseline & MobileNetV3 (v1/v2) training and evaluation, qualitative error analysis, final report writing, and GitHub repository organization.
-- **Member B & Member C:** Real-world campus waste photography (80 groups / 240 images), independent double-blind annotation, presentation slides, and 5–6 minute demo video recording.
+- **Member Cece Guo:** Dataset preprocessing pipeline, Baseline & MobileNetV3 (v1/v2) training and evaluation, qualitative error analysis, final report writing, and GitHub repository organization.
+- **Member Jiayang Liu & Member Jiaxuan Li:** Real-world campus waste photography (80 groups / 240 images), independent double-blind annotation, presentation slides, and 5–6 minute demo video recording.
 
 ---
 
