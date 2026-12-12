@@ -6,7 +6,7 @@
 - **Source Training Data (Kaggle):** https://www.kaggle.com/datasets/mostafaabla/garbage-classification
 - **UIUC Test Data Card:** [`DATA_CARD.md`](https://github.com/future-expectable/CS441-CampusWaste/blob/main/DATA_CARD.md)
 - **Final Report (PDF):** [`report/CampusWaste_Final_Report.pdf`](report/CampusWaste_Final_Report.pdf)
-- **Demo Video (5–6 Min):** `[5-6 Min Demo Video Link]`
+- **Demo Video (5–6 Min):** https://drive.google.com/file/d/1IzGf4gijRA_ZZekUdFaXJeihm9gTytUv/view?usp=sharing
 
 ---
 
